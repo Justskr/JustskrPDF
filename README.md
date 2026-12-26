@@ -50,6 +50,12 @@ npm run package      # 打包出可直接双击运行的 exe（见下节）
 
 `npm run package` 构建过程中产生的 `win-unpacked/`、`*.blockmap`、`builder-debug.yml` 会在打包结束后自动清理；本地开发需要解包目录可运行 `npm run package:dir`。
 
+### 源码与 Release
+
+- 源码仓库：<https://github.com/Justskr/JustskrPDF>（公开，`main` 分支）。
+- 版本发布页：<https://github.com/Justskr/JustskrPDF/releases/tag/v1.0.0>，附件为 `JustskrPDF-1.0.0-Setup.exe`（安装包）与 `JustskrPDF-1.0.0-Portable.zip`（便携版），另附 `SHA256SUMS.txt`。
+- GitHub 会剥离 Release 附件名中的非 ASCII 字符，因此线上附件使用英文文件名；本机构建产物仍保留中文文件名，二者内容完全一致（SHA256 相同）。`release/` 目录被 `.gitignore` 忽略，安装包不进入 git 历史，只通过 Release 分发。
+
 安装包与 exe 未做代码签名，Windows SmartScreen 可能提示“未知发布者”，点“更多信息 → 仍要运行”即可；杀毒软件误报同理。需要消除提示就得购买代码签名证书，在 `build.win.certificateFile` 配置。
 
 首次安装若 Electron 二进制下载失败，可设置镜像后重跑安装：
