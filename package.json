@@ -1,0 +1,87 @@
+{
+  "name": "justskrpdf",
+  "version": "1.0.0",
+  "private": true,
+  "description": "JustskrPDF —— 本地 PDF 工作台：合并/创建 PDF、页面整理、预览与打印",
+  "author": "Justskr",
+  "license": "MIT",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && electron .",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.electron.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "e2e": "npm run build && electron . --e2e",
+    "smoke": "node scripts/ui-smoke.mjs",
+    "package:dir": "npm run build && electron-builder --dir",
+    "package": "npm run build && electron-builder --win nsis zip --publish never && node -e \"const fs=require('fs');fs.rmSync('release/win-unpacked',{recursive:true,force:true});for(const f of fs.readdirSync('release')){if(f.endsWith('.blockmap')||f==='builder-debug.yml')fs.rmSync('release/'+f,{force:true})}\"",
+    "verify:release": "node scripts/verify-release.mjs"
+  },
+  "build": {
+    "appId": "com.justskr.pdf",
+    "productName": "JustskrPDF",
+    "copyright": "Copyright © 2026 Justskr",
+    "publish": [],
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "icon": "build/icon.ico",
+      "artifactName": "JustskrPDF-${version}-便携版.${ext}",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "JustskrPDF",
+      "include": "build/installer.nsh",
+      "artifactName": "JustskrPDF-${version}-安装包.exe"
+    }
+  },
+  "dependencies": {
+    "jszip": "^3.10.2",
+    "mammoth": "^1.13.1",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^4.10.38",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
